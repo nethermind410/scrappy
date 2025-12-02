@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#fafaf9">
+  <title>Scrappy — tuff stuff for creators</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafaf9;
+      color: #1a1a1a;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+    
+    header {
+      border-bottom: 1px solid #e5e5e4;
+      padding: 16px 0;
+      background: #fafaf9;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 18px; font-weight: bold; }
+    .tagline { font-size: 11px; color: #737373; margin-top: 2px; }
+    .niche-btn {
+      font-size: 13px;
+      color: #1a1a1a;
+      background: #fff;
+      border: 1px solid #e5e5e4;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+    }
+    .niche-btn:hover { background: #f5f5f4; }
+    
+    main { padding: 24px 0 100px; }
+    
+    /* Niche Selector */
+    .niche-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .niche-card {
+      background: #fff;
+      border: 1px solid #e5e5e4;
+      border-radius: 8px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .niche-card:hover { border-color: #1a1a1a; }
+    .niche-card.selected { border-color: #1a1a1a; border-width: 2px; }
+    .niche-icon { font-size: 24px; margin-bottom: 8px; }
+    .niche-name { font-weight: 600; font-size: 14px; }
+    .niche-desc { font-size: 12px; color: #737373; margin-top: 4px; }
+    
+    /* Briefs */
+    .card {
+      background: #fff;
+      border: 1px solid #e5e5e4;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f5f5f4;
+    }
+    .card-icon { font-size: 18px; }
+    .card-title { font-weight: 600; font-size: 14px; }
+    .card-meta { font-size: 12px; color: #22c55e; margin-left: auto; }
+    
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #737373;
+      margin-bottom: 4px;
+    }
+    .field-value { font-size: 14px; }
+    .field-value.hook { font-weight: 600; }
+    
+    .copy-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .copy-text {
+      flex: 1;
+      background: #f5f5f4;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+    }
+    .copy-btn {
+      background: #fff;
+      border: 1px solid #e5e5e4;
+      border-radius: 6px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      flex-shrink: 0;
+      font-family: Arial, sans-serif;
+    }
+    .copy-btn:hover { background: #f5f5f4; }
+    .copy-btn.copied { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+    
+    .source-link {
+      font-size: 12px;
+      color: #737373;
+      text-decoration: none;
+      margin-top: 12px;
+      display: inline-block;
+    }
+    .source-link:hover { color: #1a1a1a; }
+    
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      transition: all 0.15s;
+    }
+    .btn-primary {
+      background: #1a1a1a;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #2a2a2a; }
+    .btn-primary:disabled { background: #a3a3a3; cursor: not-allowed; }
+    .btn-secondary {
+      background: #fff;
+      color: #1a1a1a;
+      border: 1px solid #e5e5e4;
+    }
+    .btn-secondary:hover { background: #f5f5f4; }
+    
+    /* States */
+    .loading {
+      text-align: center;
+      padding: 60px 20px;
+      color: #737373;
+    }
+    .loading-icon { font-size: 32px; margin-bottom: 12px; }
+    
+    .welcome {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .welcome h1 { font-size: 24px; margin-bottom: 8px; }
+    .welcome p { color: #737373; font-size: 15px; }
+    
+    /* Airing Section */
+    .airing-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f5f5f4;
+    }
+    .airing-item:last-child { border-bottom: none; }
+    .airing-img {
+      width: 40px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #f5f5f4;
+    }
+    .airing-info { flex: 1; min-width: 0; }
+    .airing-title {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .airing-meta { font-size: 12px; color: #737373; }
+    
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal {
+      background: #fafaf9;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .modal h2 { font-size: 18px; margin-bottom: 16px; }
+    
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div>
+        <div class="logo">Scrappy ⚡</div>
+        <div class="tagline">tuff stuff for creators</div>
+      </div>
+      <button class="niche-btn" id="nicheBtn" onclick="showNicheModal()">Select niche</button>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      <div id="welcomeView" class="welcome">
+        <h1>Pick your niche</h1>
+        <p>We'll show you what's trending so you know what to make.</p>
+        <div class="niche-grid" id="nicheGridWelcome"></div>
+      </div>
+      
+      <div id="loadingView" class="loading hidden">
+        <div class="loading-icon">⚡</div>
+        <p>Finding what's trending...</p>
+      </div>
+      
+      <div id="briefsView" class="hidden">
+        <div id="briefsContainer"></div>
+        <button class="btn btn-secondary" onclick="fetchBriefs()" style="margin-top: 8px;">↻ Refresh</button>
+      </div>
+    </div>
+  </main>
+  
+  <div id="nicheModal" class="modal-overlay hidden" onclick="closeNicheModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2>Switch niche</h2>
+      <div class="niche-grid" id="nicheGridModal"></div>
+    </div>
+  </div>
+
+  <script>
+    const NICHES = [
+      { id: 'anime', name: 'Anime & Gaming', icon: '⚔️', desc: 'Reddit, MyAnimeList, gaming trends' },
+      { id: 'finance', name: 'Finance', icon: '📈', desc: 'WSB, stocks, market trends' },
+      { id: 'fitness', name: 'Fitness', icon: '💪', desc: 'Workouts, nutrition, gym culture' },
+      { id: 'food', name: 'Food & Cooking', icon: '🍳', desc: 'Recipes, viral dishes, food trends' },
+      { id: 'beauty', name: 'Beauty', icon: '💄', desc: 'Makeup, skincare, tutorials' },
+      { id: 'sports', name: 'Sports', icon: '⚽', desc: 'Highlights, commentary, news' },
+      { id: 'crypto', name: 'Crypto', icon: '🪙', desc: 'Coins, NFTs, market moves' },
+      { id: 'music', name: 'Music', icon: '🎵', desc: 'Charts, artists, viral sounds' },
+      { id: 'tech', name: 'Tech', icon: '💻', desc: 'Gadgets, apps, industry news' },
+      { id: 'parenting', name: 'Parenting', icon: '👶', desc: 'Tips, hacks, relatable content' },
+      { id: 'realestate', name: 'Real Estate', icon: '🏠', desc: 'Listings, tips, market trends' },
+      { id: 'fashion', name: 'Fashion', icon: '👗', desc: 'Outfits, trends, style tips' }
+    ];
+    
+    let currentNiche = localStorage.getItem('scrappy_niche') || null;
+    let briefsData = null;
+    
+    function renderNicheGrid(containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = NICHES.map(n => `
+        <div class="niche-card ${currentNiche === n.id ? 'selected' : ''}" onclick="selectNiche('${n.id}')">
+          <div class="niche-icon">${n.icon}</div>
+          <div class="niche-name">${n.name}</div>
+          <div class="niche-desc">${n.desc}</div>
+        </div>
+      `).join('');
+    }
+    
+    function selectNiche(nicheId) {
+      currentNiche = nicheId;
+      localStorage.setItem('scrappy_niche', nicheId);
+      const niche = NICHES.find(n => n.id === nicheId);
+      document.getElementById('nicheBtn').textContent = niche.icon + ' ' + niche.name;
+      closeNicheModal();
+      fetchBriefs();
+    }
+    
+    function showNicheModal() {
+      renderNicheGrid('nicheGridModal');
+      document.getElementById('nicheModal').classList.remove('hidden');
+    }
+    
+    function closeNicheModal(e) {
+      if (!e || e.target === e.currentTarget) {
+        document.getElementById('nicheModal').classList.add('hidden');
+      }
+    }
+    
+    async function fetchBriefs() {
+      if (!currentNiche) return;
+      
+      document.getElementById('welcomeView').classList.add('hidden');
+      document.getElementById('briefsView').classList.add('hidden');
+      document.getElementById('loadingView').classList.remove('hidden');
+      
+      try {
+        const res = await fetch(`/api/briefs?niche=${currentNiche}`);
+        if (!res.ok) throw new Error('Failed to fetch');
+        briefsData = await res.json();
+        localStorage.setItem('scrappy_briefs_' + currentNiche, JSON.stringify(briefsData));
+        renderBriefs();
+      } catch (e) {
+        const cached = localStorage.getItem('scrappy_briefs_' + currentNiche);
+        if (cached) {
+          briefsData = JSON.parse(cached);
+          renderBriefs();
+        } else {
+          document.getElementById('loadingView').innerHTML = `
+            <div class="loading-icon">😔</div>
+            <p>Couldn't fetch trends. <a href="#" onclick="fetchBriefs()">Try again</a></p>
+          `;
+        }
+      }
+    }
+    
+    function renderBriefs() {
+      document.getElementById('loadingView').classList.add('hidden');
+      document.getElementById('briefsView').classList.remove('hidden');
+      
+      const container = document.getElementById('briefsContainer');
+      let html = '';
+      
+      if (briefsData.briefs && briefsData.briefs.length > 0) {
+        briefsData.briefs.forEach((b, i) => {
+          html += `
+            <div class="card">
+              <div class="card-header">
+                <span class="card-icon">${getTypeIcon(b.type)}</span>
+                <span class="card-title">${b.title}</span>
+                ${b.engagement ? `<span class="card-meta">${b.engagement}</span>` : ''}
+              </div>
+              
+              <div class="field">
+                <div class="field-label">What's trending</div>
+                <div class="field-value">${b.concept}</div>
+              </div>
+              
+              <div class="field">
+                <div class="field-label">Hook</div>
+                <div class="field-value hook">"${b.hook}"</div>
+              </div>
+              
+              ${b.searchYouTube ? `
+              <div class="field">
+                <div class="field-label">Search YouTube</div>
+                <div class="copy-row">
+                  <div class="copy-text">${b.searchYouTube}</div>
+                  <button class="copy-btn" onclick="copyText(this, '${escapeQuotes(b.searchYouTube)}')">Copy</button>
+                </div>
+              </div>
+              ` : ''}
+              
+              <div class="field">
+                <div class="field-label">Edit style</div>
+                <div class="field-value">${b.editStyle}</div>
+              </div>
+              
+              <div class="field">
+                <div class="field-label">Caption</div>
+                <div class="copy-row">
+                  <div class="copy-text">${b.caption}</div>
+                  <button class="copy-btn" onclick="copyText(this, \`${escapeBackticks(b.caption)}\`)">Copy</button>
+                </div>
+              </div>
+              
+              <div class="field">
+                <div class="field-label">Hashtags</div>
+                <div class="copy-row">
+                  <div class="copy-text">${b.hashtags}</div>
+                  <button class="copy-btn" onclick="copyText(this, '${b.hashtags}')">Copy</button>
+                </div>
+              </div>
+              
+              ${b.source ? `<a href="${b.source}" target="_blank" class="source-link">View source →</a>` : ''}
+            </div>
+          `;
+        });
+      }
+      
+      if (briefsData.raw && briefsData.raw.airingAnime && briefsData.raw.airingAnime.length > 0) {
+        html += `
+          <div class="card">
+            <div class="card-header">
+              <span class="card-icon">📺</span>
+              <span class="card-title">Currently Airing</span>
+            </div>
+            ${briefsData.raw.airingAnime.map(a => `
+              <div class="airing-item">
+                ${a.image ? `<img src="${a.image}" class="airing-img" alt="">` : '<div class="airing-img"></div>'}
+                <div class="airing-info">
+                  <div class="airing-title">${a.titleEnglish || a.title}</div>
+                  <div class="airing-meta">${(a.members || 0).toLocaleString()} watching</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      container.innerHTML = html;
+    }
+    
+    function getTypeIcon(type) {
+      const icons = {
+        anime: '⚔️',
+        gaming: '🎮',
+        meme: '💀',
+        finance: '📈',
+        fitness: '💪',
+        food: '🍳',
+        beauty: '💄',
+        sports: '⚽',
+        crypto: '🪙',
+        music: '🎵',
+        tech: '💻',
+        parenting: '👶',
+        realestate: '🏠',
+        fashion: '👗'
+      };
+      return icons[type] || '📌';
+    }
+    
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'").replace(/"/g, '\\"');
+    }
+    
+    function escapeBackticks(str) {
+      return str.replace(/`/g, '\\`');
+    }
+    
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 1500);
+    }
+    
+    // Init
+    function init() {
+      renderNicheGrid('nicheGridWelcome');
+      
+      if (currentNiche) {
+        const niche = NICHES.find(n => n.id === currentNiche);
+        document.getElementById('nicheBtn').textContent = niche.icon + ' ' + niche.name;
+        fetchBriefs();
+      }
+    }
+    
+    init();
+  </script>
+</body>
+</html>
